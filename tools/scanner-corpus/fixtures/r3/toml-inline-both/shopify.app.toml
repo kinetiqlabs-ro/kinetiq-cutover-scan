@@ -1,0 +1,2 @@
+client_id="x"
+network_access = { allowed_navigation_hosts = [], allowed_sources = [] }

@@ -1,0 +1,6 @@
+# yarn lockfile v1
+
+
+"@shopify/shopify-app-remix@^6.0.0":
+  version "6.0.4"
+  resolved "https://registry.yarnpkg.com/x"

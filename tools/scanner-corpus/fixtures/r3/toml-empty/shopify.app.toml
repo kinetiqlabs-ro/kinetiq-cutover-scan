@@ -1,0 +1,5 @@
+client_id="x"
+[network_access]
+allowed_sources = []
+[access_scopes]
+scopes = "write_products"

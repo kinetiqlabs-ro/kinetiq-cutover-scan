@@ -1,0 +1,5 @@
+client_id = "x"
+[network_access.extra]
+x = 1
+[network_access]
+allowed_sources = []

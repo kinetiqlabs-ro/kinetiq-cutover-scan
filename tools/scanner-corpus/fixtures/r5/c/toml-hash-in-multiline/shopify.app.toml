@@ -1,0 +1,7 @@
+client_id = "x"
+name = "x"
+[build]
+notes = """
+Deploy with "care" # see wiki """
+[network_access]
+allowed_sources = ["https://api.example.com"]

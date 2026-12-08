@@ -1,0 +1,4 @@
+client_id = "x"
+name = "x"
+[access_scopes]
+scopes = "write_script_tags"

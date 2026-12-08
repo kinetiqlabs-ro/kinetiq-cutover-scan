@@ -1,0 +1,17 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+
+importers:
+
+  .:
+    dependencies:
+      '@shopify/shopify-app-react-router':
+        specifier: ^4.0.0
+        version: 4.0.2(@shopify/polaris@13.0.0)(react-router@7.9.0(react@19.0.0))(react@19.0.0)
+
+packages:
+
+  '@shopify/shopify-app-react-router@4.0.2':
+    resolution: {integrity: sha512-x}

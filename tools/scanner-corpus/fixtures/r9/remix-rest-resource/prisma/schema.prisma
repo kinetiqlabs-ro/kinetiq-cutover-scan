@@ -1,0 +1,7 @@
+model Session {
+  id                  String    @id
+  shop                String
+  accessToken         String
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}

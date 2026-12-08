@@ -1,0 +1,19 @@
+{
+  "data": {
+    "__schema": {
+      "types": [
+        {
+          "name": "Mutation",
+          "fields": [
+            {
+              "name": "scriptTagCreate"
+            },
+            {
+              "name": "productCreate"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

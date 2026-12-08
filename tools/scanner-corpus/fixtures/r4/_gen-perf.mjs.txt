@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+const [dir, kind, kb, nl] = process.argv.slice(2);
+fs.rmSync(dir, { recursive: true, force: true });
+fs.mkdirSync(dir, { recursive: true });
+const NL = String.fromCharCode(10);
+const unit = {
+  a: "x.accessToken; loadSession(a); { ",
+  b: "`https://${s}/admin/oauth/access_token` (",
+  c: "mutation { scriptTagCreate { { { ",
+  d: "if (x) { expiring: '1' } ",
+  e: "{{{{{{{{ ",
+  f: "ScriptTag.all(( ",
+  g: "\"x-shopify-access-token\" findSessionsByShop( function f() { session.accessToken } ",
+  h: "post('script_tags.json', x) path: 'script_tags' ",
+}[kind] + (nl === '1' ? NL : '');
+let s = ''; while (s.length < kb * 1024) s += unit;
+fs.writeFileSync(dir + '/a.js', s.slice(0, kb * 1024));

@@ -1,0 +1,1026 @@
+{
+ "repos": [
+  {
+   "name": "bold-commerce_go-shopify",
+   "url": "https://github.com/bold-commerce/go-shopify",
+   "owner": "org",
+   "commit": "a7ce43714b84309fa0c2eea23e904886ad358729",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "oauth.go"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "discolabs_django-shopify-auth",
+   "url": "https://github.com/discolabs/django-shopify-auth",
+   "owner": "org",
+   "commit": "0b3edf402acc1cee20f293fb75b550d6330c0681",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "shopify_auth/views.py"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_cli",
+   "url": "https://github.com/Shopify/cli",
+   "owner": "org",
+   "commit": "189692de8d50510ab20f614a1589c7b99996207f",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_example-app--qr-code--remix",
+   "url": "https://github.com/Shopify/example-app--qr-code--remix",
+   "owner": "org",
+   "commit": "bf89a921a5c4f0dcf263513df9de51cd4b9640e0",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_FLAG_MISSING",
+      "severity": "high",
+      "file": "app/shopify.server.js"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_hydrogen-demo-store",
+   "url": "https://github.com/Shopify/hydrogen-demo-store",
+   "owner": "org",
+   "commit": "88ddcef7423f66167b12df926e09cd48d0fc8c7f",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "Shopify_shopify-api-php",
+   "url": "https://github.com/Shopify/shopify-api-php",
+   "owner": "org",
+   "commit": "3c6a324dfd351cdfc43a6c7b2ef7e330c8c23634",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "src/Auth/OAuth.php"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-api-ruby",
+   "url": "https://github.com/Shopify/shopify-api-ruby",
+   "owner": "org",
+   "commit": "2fdb97c3f53bfe11323e45087294bb27ceaba423",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-bridge",
+   "url": "https://github.com/Shopify/shopify-app-bridge",
+   "owner": "org",
+   "commit": "6683b99f429a32abf8b4f30f19bafb86f5f1a26a",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-cli",
+   "url": "https://github.com/Shopify/shopify-app-cli",
+   "owner": "org",
+   "commit": "fb29caa8a88d16b67eaa22bc31a83ad7cbfd157f",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-examples",
+   "url": "https://github.com/Shopify/shopify-app-examples",
+   "owner": "org",
+   "commit": "4acf223a65fe9f92147b92dacd47e2a9bd265546",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_EXPRESS_LIB_OLD",
+      "severity": "high",
+      "file": "qr-code/node/web/package.json"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-js",
+   "url": "https://github.com/Shopify/shopify-app-js",
+   "owner": "org",
+   "commit": "03a4d21fff7d274336d602d679d6cb0cc8ef465c",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-python",
+   "url": "https://github.com/Shopify/shopify-app-python",
+   "owner": "org",
+   "commit": "9e235a0410b4109a9037d21413bd4679e936a47e",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-extension-only",
+   "url": "https://github.com/Shopify/shopify-app-template-extension-only",
+   "owner": "org",
+   "commit": "953a638dfbbd7aa3cd8c26f9ca60b9eddbc91153",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-node",
+   "url": "https://github.com/Shopify/shopify-app-template-node",
+   "owner": "org",
+   "commit": "4e73e21a8dd424f1784d916e532103683291cde9",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_EXPRESS_LIB_OLD",
+      "severity": "high",
+      "file": "web/package.json"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-none",
+   "url": "https://github.com/Shopify/shopify-app-template-none",
+   "owner": "org",
+   "commit": "56081230bc5e45a7ff8cbc1df68ee9242e9aa568",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-php",
+   "url": "https://github.com/Shopify/shopify-app-template-php",
+   "owner": "org",
+   "commit": "4348f177c38992d1068643cfc1cf77a253e5c399",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "web/routes/web.php"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-react-router",
+   "url": "https://github.com/Shopify/shopify-app-template-react-router",
+   "owner": "org",
+   "commit": "81eb98b6ca095eb0b92657f6007939a418f61955",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+      "severity": "medium",
+      "file": "package.json"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-remix",
+   "url": "https://github.com/Shopify/shopify-app-template-remix",
+   "owner": "org",
+   "commit": "e30978fe756bf9b2b3718899f8a66895a33839af",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_REMIX_LIB_OLD",
+      "severity": "medium",
+      "file": "package.json"
+     },
+     {
+      "id": "TOKEN_FLAG_OK",
+      "severity": "info"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-ruby",
+   "url": "https://github.com/Shopify/shopify-app-template-ruby",
+   "owner": "org",
+   "commit": "36db1c8ab34e20ecf3d0fb7bce1670ad69c460bb",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_RUBY_FLAG_OK",
+      "severity": "info"
+     }
+    ],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "Shopify_shopify-demo-app-node-react",
+   "url": "https://github.com/Shopify/shopify-demo-app-node-react",
+   "owner": "org",
+   "commit": "dfd9ed5e2f54e77a091f6b15c25d68272e623d8b",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "server.js"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify-marketplaces-admin-app",
+   "url": "https://github.com/Shopify/shopify-marketplaces-admin-app",
+   "owner": "org",
+   "commit": "14e2c0aef12910882b8eea1dc3ff0c68e2592cab",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_API_LIB_OLD",
+      "severity": "high",
+      "file": "package.json"
+     },
+     {
+      "id": "TOKEN_LIB_CALL",
+      "severity": "high",
+      "file": "server/index.js"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify_app",
+   "url": "https://github.com/Shopify/shopify_app",
+   "owner": "org",
+   "commit": "c24cdba1bf59b72302c3135ecb7ca7a00faa0964",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "SCRIPTTAG_GQL_WRITE",
+      "severity": "high",
+      "file": "lib/shopify_app/managers/script_tags_manager.rb"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify_django_app",
+   "url": "https://github.com/Shopify/shopify_django_app",
+   "owner": "org",
+   "commit": "ea207a78b2f63f15078bced67af1c7cbc201ca25",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "shopify_app/views.py"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Shopify_shopify_python_api",
+   "url": "https://github.com/Shopify/shopify_python_api",
+   "owner": "org",
+   "commit": "a1597e953b1552c58c1cf8ad0bc481d594c90da5",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_NO_EXPIRING_PARAM",
+      "severity": "medium",
+      "file": "shopify/session.py"
+     }
+    ],
+    "mustNotHave": [
+     "high:TOKEN_NO_EXPIRING_PARAM@shopify/session.py"
+    ]
+   }
+  },
+  {
+   "name": "Shopify_theme-check-action",
+   "url": "https://github.com/Shopify/theme-check-action",
+   "owner": "org",
+   "commit": "58fd69afdfc30110f997ba9e212b302671e00d3b",
+   "rounds": [
+    3
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "softcery_shopify-app-template-go",
+   "url": "https://github.com/softcery/shopify-app-template-go",
+   "owner": "org",
+   "commit": "7e7fe67e227bc33fa56c286d01ee2442e23c3001",
+   "rounds": [
+    3,
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_NO_EXPIRING_PARAM",
+      "severity": "medium",
+      "file": "api/internal/api/shopify/installation.go"
+     }
+    ],
+    "mustNotHave": [
+     "high:TOKEN_NO_EXPIRING_PARAM@api/internal/api/shopify/installation.go"
+    ]
+   }
+  },
+  {
+   "name": "Shopify_shopify-app-template-react-router__main-cli",
+   "url": "https://github.com/Shopify/shopify-app-template-react-router",
+   "owner": "org",
+   "commit": "f24dd5945c791c0c6f054cff66965af7b0f3d84c",
+   "rounds": [
+    4,
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "abecms_shopify-app-starter",
+   "url": "https://github.com/abecms/shopify-app-starter",
+   "owner": "org",
+   "commit": "e0c6680331753b8931ab479b2e83affea3b1f9ca",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "server/server.js"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "BootstrapHeroes_django-shopify",
+   "url": "https://github.com/BootstrapHeroes/django-shopify",
+   "owner": "org",
+   "commit": "3593ec8f02de601f3e740f698e237bd05177a26b",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_NO_EXPIRING_PARAM",
+      "severity": "medium",
+      "file": "django_shopify/shopify_app/services/shopify_api.py"
+     }
+    ],
+    "mustNotHave": [
+     "high:TOKEN_NO_EXPIRING_PARAM@django_shopify/shopify_app/services/shopify_api.py"
+    ]
+   }
+  },
+  {
+   "name": "celadonworks_pixiehog-app",
+   "url": "https://github.com/celadonworks/pixiehog-app",
+   "owner": "org",
+   "commit": "5b20dc6cad731e4aa816f0d3f7799b9a9966ec3a",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "NETWORK_ACCESS_MISSING",
+      "severity": "high",
+      "file": "shopify.app.pxhog.toml"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "Replyze_shopify-ai-chatbot",
+   "url": "https://github.com/Replyze/shopify-ai-chatbot",
+   "owner": "org",
+   "commit": "e49fec2f88c1286d7997d258642f32625bfd0034",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "NETWORK_ACCESS_MISSING",
+      "severity": "high",
+      "file": "shopify.app.toml"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "signifly_laravel-shopify",
+   "url": "https://github.com/signifly/laravel-shopify",
+   "owner": "org",
+   "commit": "20f1a5917d95f46861e582cce4cdebe5dd51d7b9",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "workwithpact_StoreDuplicator",
+   "url": "https://github.com/workwithpact/StoreDuplicator",
+   "owner": "org",
+   "commit": "6d0d8147699758221918acb3343e5a2f6a5383bc",
+   "rounds": [
+    4
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [],
+    "clean": true
+   }
+  },
+  {
+   "name": "clawpify_skills",
+   "url": "https://github.com/clawpify/skills",
+   "owner": "org",
+   "commit": "fdf6e8e4dd8371f70bf384c6789da446906b2266",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "craftcms_shopify",
+   "url": "https://github.com/craftcms/shopify",
+   "owner": "org",
+   "commit": "a16f4188dfefbf2c0b10ad895f2c7e7f7c5ca0cd",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_EXPIRING_ZERO",
+      "severity": "high",
+      "file": "src/services/Api.php"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "grafikr_shopify-app-remix",
+   "url": "https://github.com/grafikr/shopify-app-remix",
+   "owner": "org",
+   "commit": "3112321fe888a0c020b4c0cd3c3b8f1e90c9aef5",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_EXPIRING_UNCERTAIN",
+      "severity": "medium",
+      "file": "src/authenticate/admin/strategies/token-exchange.ts"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "optizio_shopify-session-storage-do",
+   "url": "https://github.com/optizio/shopify-session-storage-do",
+   "owner": "org",
+   "commit": "7c1269d36267b03d45d49de58d2c498c138900d7",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_NO_EXPIRING_PARAM",
+      "severity": "medium",
+      "file": "scripts/staging/worker.ts"
+     }
+    ],
+    "mustNotHave": [
+     "high:TOKEN_NO_EXPIRING_PARAM@scripts/staging/worker.ts"
+    ]
+   }
+  },
+  {
+   "name": "SocialiteProviders_Shopify",
+   "url": "https://github.com/SocialiteProviders/Shopify",
+   "owner": "org",
+   "commit": "10d87b8f69c0fa19100719a90ce8d7bc2201fb74",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "Provider.php"
+     }
+    ],
+    "mustNotHave": []
+   }
+  },
+  {
+   "name": "weekwright_shopgen",
+   "url": "https://github.com/weekwright/shopgen",
+   "owner": "org",
+   "commit": "6c9def429832f6fef141582c96923f810dc9b9a9",
+   "rounds": [
+    5
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [],
+    "mustNotHave": [
+     "TOKEN_NO_EXPIRING_PARAM@internal/shopify/token.go",
+     "TOKEN_NO_EXPIRING_PARAM@cmd/root.go"
+    ]
+   }
+  },
+  {
+   "name": "chatwoot_chatwoot",
+   "url": "https://github.com/chatwoot/chatwoot",
+   "owner": "org",
+   "commit": "12d8dd4d16bcd6d07826e8a8aa803397505a99e7",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [
+     "high:TOKEN_RUBY_FLAG_MISSING",
+     "high:TOKEN_ENDPOINT_UNRESOLVED",
+     "high:TOKEN_NO_EXPIRING_PARAM"
+    ],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_RUBY_FLAG_MISSING",
+      "severity": "medium",
+      "file": "app/services/shopify/api_context.rb"
+     }
+    ],
+    "verdict": "no HIGH; MEDIUM: Context.setup for a GraphQL client only (own OAuth with expiring)"
+   }
+  },
+  {
+   "name": "orbit-apps_elixir-shopifyapi",
+   "url": "https://github.com/orbit-apps/elixir-shopifyapi",
+   "owner": "org",
+   "commit": "6db9acf1e9bc20a03f9898ffafe5c9e499a0cb8e",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [
+     "high:TOKEN_NO_EXPIRING_PARAM",
+     "TOKEN_ENDPOINT_UNRESOLVED@lib/shopify_api/auth_request.ex#3"
+    ],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_NO_EXPIRING_PARAM",
+      "severity": "medium",
+      "file": "lib/shopify_api/auth_request.ex",
+      "line": 106
+     },
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "lib/shopify_api/auth_request.ex",
+      "line": 85
+     }
+    ],
+    "verdict": "no HIGH; MEDIUM: expiring set by a helper (check by hand)"
+   }
+  },
+  {
+   "name": "JANICE-HQ_janice-returns-exchanges-app",
+   "url": "https://github.com/JANICE-HQ/janice-returns-exchanges-app",
+   "owner": "org",
+   "commit": "9e74e58bad8af0973e5acab063c3a069e9cfb54c",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_RAW_SESSION_USE",
+      "severity": "medium",
+      "file": "app/lib/shopify.server.ts"
+     }
+    ],
+    "verdict": "no HIGH; MEDIUM: stored token used raw"
+   }
+  },
+  {
+   "name": "botpress_botpress",
+   "url": "https://github.com/botpress/botpress",
+   "owner": "org",
+   "commit": "ce262ab4476f1f1f905a343bf2f7ae14335849d9",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [
+     "high:TOKEN_NO_REFRESH"
+    ],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_RAW_SESSION_USE",
+      "severity": "medium",
+      "file": "integrations/shopify-admin/src/client/index.ts"
+     }
+    ],
+    "verdict": "no HIGH; MEDIUM: stored token used raw"
+   }
+  },
+  {
+   "name": "coopcycle_coopcycle-web",
+   "url": "https://github.com/coopcycle/coopcycle-web",
+   "owner": "org",
+   "commit": "eafafee035f8c6437080794b098aa294f8858b1b",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_RAW_SESSION_USE",
+      "severity": "medium",
+      "file": "src/Service/ShopifyClient.php"
+     }
+    ],
+    "verdict": "no HIGH; MEDIUM: stored token used raw"
+   }
+  },
+  {
+   "name": "lucidnz_lib-ruby-lucid-shopify",
+   "url": "https://github.com/lucidnz/lib-ruby-lucid-shopify",
+   "owner": "org",
+   "commit": "95fd40144991fcb47ed3866a2136422b9b5871d5",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "lib/lucid_shopify/services/authenticate.rb"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nuxt-modules_shopify",
+   "url": "https://github.com/nuxt-modules/shopify",
+   "owner": "org",
+   "commit": "6a4eef7fbc5bb4d8444a1b41d62401e1e65966f9",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "src/runtime/utils/clients/admin/auth.ts"
+     }
+    ]
+   }
+  },
+  {
+   "name": "primal-meat-club_primal-shopify-app",
+   "url": "https://github.com/primal-meat-club/primal-shopify-app",
+   "owner": "org",
+   "commit": "2801f0a677e9f43567694b2ba4e605a61a75644f",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [
+     "high:TOKEN_FLAG_MISSING"
+    ],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_FLAG_MISSING",
+      "severity": "medium",
+      "file": "app/shopify.server.ts"
+     }
+    ],
+    "verdict": "a custom app (distribution: AppDistribution.SingleMerchant): the token findings are MEDIUM"
+   }
+  },
+  {
+   "name": "simstudioai_sim",
+   "url": "https://github.com/simstudioai/sim",
+   "owner": "org",
+   "commit": "9db78c69e65984cec1e4ad1e70e79362954103d7",
+   "rounds": [
+    6
+   ],
+   "expected": {
+    "mustNotHave": [],
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_ENDPOINT_UNRESOLVED",
+      "severity": "medium",
+      "file": "apps/sim/lib/credentials/token-service-accounts/grants/shopify.ts"
+     }
+    ],
+    "mustWarn": [
+     "Scan truncated"
+    ],
+    "verdict": "no HIGH; scan truncated (data files skipped after the code): warning required"
+   }
+  },
+  {
+   "name": "websystemssolutions_shopify-custom-checkout",
+   "url": "https://github.com/websystemssolutions/shopify-custom-checkout",
+   "owner": "org",
+   "commit": "624b6bee74e50703ccc3903081b0c609aae502cc",
+   "rounds": [
+    12
+   ],
+   "expected": {
+    "exit": 1,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "high",
+      "file": "composer.json",
+      "line": 15
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lucki-Media_Add-To-Sticky-Laravel",
+   "url": "https://github.com/Lucki-Media/Add-To-Sticky-Laravel",
+   "owner": "org",
+   "commit": "c378dd461e81fe83fcb4b44d29ed2567ec7455b2",
+   "rounds": [
+    14
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_AUTH_LIB",
+      "severity": "medium",
+      "file": "composer.json"
+     },
+     {
+      "id": "TOKEN_EXPIRING_OK",
+      "severity": "info",
+      "file": "app/Services/ShopifyOfflineTokens.php"
+     }
+    ],
+    "mustNotHave": [
+     "high:TOKEN_AUTH_LIB"
+    ],
+    "mustContain": [
+     "seems to replace the package's install step"
+    ],
+    "verdict": "no HIGH; MEDIUM: laravel-shopify below 25.2.0, but the app replaces the install step and requests expiring tokens itself"
+   }
+  },
+  {
+   "name": "Yespo-CDP_yespo-shopify",
+   "url": "https://github.com/Yespo-CDP/yespo-shopify",
+   "owner": "org",
+   "commit": "a96896ff2f63059628657efc9a0cab0668df4837",
+   "rounds": [
+    14
+   ],
+   "expected": {
+    "exit": 0,
+    "mustHave": [
+     {
+      "id": "TOKEN_EXPIRING_OK",
+      "severity": "info",
+      "file": "app/services/migrate-offline-token.server.ts"
+     }
+    ],
+    "mustNotHave": [
+     "TOKEN_NO_EXPIRING_PARAM@app/services/migrate-offline-token.server.ts"
+    ],
+    "verdict": "no HIGH; the token-exchange URN split over two lines is a name, not a request"
+   }
+  }
+ ],
+ "personalAccountRepos": 59
+}

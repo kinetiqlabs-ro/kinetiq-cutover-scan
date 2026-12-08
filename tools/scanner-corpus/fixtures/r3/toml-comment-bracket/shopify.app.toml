@@ -1,0 +1,6 @@
+client_id="x"
+[network_access]
+allowed_sources = [
+  "https://a.example.com", # main
+  "https://b.example.com"  # cdn ]
+]

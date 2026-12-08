@@ -1,0 +1,1 @@
+export const save = (t) => db.google.upsert({ refreshToken: t.refresh_token });

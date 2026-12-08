@@ -1,0 +1,6 @@
+{
+  "require": {
+    "php": "^8.1",
+    "osiset/laravel-shopify": "^17.1"
+  }
+}

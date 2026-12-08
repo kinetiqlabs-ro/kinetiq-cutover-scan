@@ -1,0 +1,3 @@
+[auth]
+redirect_urls = ["https://x.example.com/cb"]
+network_access.allowed_sources = []

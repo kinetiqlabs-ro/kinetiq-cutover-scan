@@ -1,0 +1,7 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": { "": { "name": "x", "dependencies": { "@shopify/shopify-app-react-router": "^4.0.0", }, }, },
+  "packages": {
+    "@shopify/shopify-app-react-router": ["@shopify/shopify-app-react-router@4.0.2", "", {}, "sha512-x"],
+  }
+}

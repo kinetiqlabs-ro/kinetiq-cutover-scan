@@ -1,0 +1,1 @@
+{ "packages": [ { "name": "acme/shopify-bridge", "version": "1.0.0" }, { "name": "shopify/shopify-api", "version": "5.5.0" } ] }

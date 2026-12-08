@@ -1,0 +1,3 @@
+client_id = "x"
+[access_scopes]
+scopes = "read_products"

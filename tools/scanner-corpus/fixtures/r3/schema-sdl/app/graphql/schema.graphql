@@ -1,0 +1,8 @@
+type Mutation {
+  """Creates a new script tag."""
+  scriptTagCreate(input: ScriptTagInput!): ScriptTagCreatePayload
+  scriptTagDelete(id: ID!): ScriptTagDeletePayload
+}
+type QueryRoot {
+  scriptTags(first: Int, after: String, src: URL): ScriptTagConnection!
+}

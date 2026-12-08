@@ -1,0 +1,1 @@
+{ "name": "a4", "dependencies": { "@shopify/shopify-api": "^12.3.0", "mongoose": "^8.0.0" } }

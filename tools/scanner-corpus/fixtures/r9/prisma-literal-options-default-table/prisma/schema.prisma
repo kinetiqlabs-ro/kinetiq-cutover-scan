@@ -1,0 +1,6 @@
+model Session {
+  id          String  @id
+  shop        String
+  accessToken String
+  note        String  @default("{}")
+}

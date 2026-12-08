@@ -1,0 +1,6 @@
+{
+  "require": {
+    "php": "^8.2",
+    "kyon147/laravel-shopify": "^25.2.1"
+  }
+}

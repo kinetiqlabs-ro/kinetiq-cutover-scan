@@ -1,0 +1,38 @@
+{
+  "name": "kinetiq-cutover-scan",
+  "version": "0.11.0",
+  "description": "Zero-dependency static scanner for Shopify app repos: non-expiring offline tokens, ScriptTags and network access declarations ahead of Shopify's 2026-2027 deadlines.",
+  "type": "module",
+  "bin": {
+    "kinetiq-cutover-scan": "kinetiq-cutover-scan.mjs"
+  },
+  "files": [
+    "kinetiq-cutover-scan.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "keywords": [
+    "shopify",
+    "shopify-app",
+    "oauth",
+    "scripttag",
+    "offline-access-token",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetiqlabs-ro/kinetiq-cutover-scan.git"
+  },
+  "homepage": "https://github.com/kinetiqlabs-ro/kinetiq-cutover-scan#readme",
+  "bugs": {
+    "url": "https://github.com/kinetiqlabs-ro/kinetiq-cutover-scan/issues"
+  },
+  "license": "MIT",
+  "author": "KINETIQ LABS S.R.L."
+}

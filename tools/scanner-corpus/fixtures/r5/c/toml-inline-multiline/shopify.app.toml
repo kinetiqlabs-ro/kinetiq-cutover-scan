@@ -1,0 +1,4 @@
+client_id = "x"
+network_access = { allowed_sources = ["https://api.example.com"] }
+[access_scopes]
+scopes = "read_products"

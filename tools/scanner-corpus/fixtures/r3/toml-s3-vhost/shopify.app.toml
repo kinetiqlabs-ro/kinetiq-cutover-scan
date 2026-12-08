@@ -1,0 +1,3 @@
+client_id="x"
+[network_access]
+allowed_sources = ["https://my-bucket.s3.us-east-1.amazonaws.com"]

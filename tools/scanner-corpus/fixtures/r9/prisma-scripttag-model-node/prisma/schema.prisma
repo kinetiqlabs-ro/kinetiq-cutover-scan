@@ -1,0 +1,5 @@
+model ScriptTag {
+  id   Int    @id @default(autoincrement())
+  shop String
+  src  String
+}

@@ -1,0 +1,4 @@
+client_id = "x"
+[access_scopes]
+scopes = "read_products"
+network_access.allowed_sources = []

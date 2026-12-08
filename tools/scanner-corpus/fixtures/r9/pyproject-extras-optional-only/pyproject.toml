@@ -1,0 +1,8 @@
+[project]
+name = "app"
+dependencies = [
+  "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+legacy = ["ShopifyAPI==8.0.0"]

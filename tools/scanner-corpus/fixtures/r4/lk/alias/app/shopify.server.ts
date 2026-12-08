@@ -1,0 +1,2 @@
+import { shopifyApp } from "@shopify/shopify-app-react-router/server";
+const shopify = shopifyApp({ future: { expiringOfflineAccessTokens: true } });

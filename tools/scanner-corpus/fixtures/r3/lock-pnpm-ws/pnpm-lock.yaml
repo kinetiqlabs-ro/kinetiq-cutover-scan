@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .: {}
+
+  apps/web:
+    dependencies:
+      '@shopify/shopify-app-remix':
+        specifier: ^6.0.0
+        version: 6.0.4(@remix-run/node@2.0.0)
+
+packages:
+
+  '@shopify/shopify-app-remix@6.0.4':
+    resolution: {integrity: sha512-x}

@@ -1,0 +1,5 @@
+[project]
+name = "b4"
+dependencies = ["requests"]
+[project.optional-dependencies]
+legacy = ["ShopifyAPI==8.0.0"]

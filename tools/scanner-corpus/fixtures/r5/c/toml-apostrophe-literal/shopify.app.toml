@@ -1,0 +1,4 @@
+client_id = "x"
+name = "it's"
+[network_access]
+allowed_sources = ['https://api.example.com']

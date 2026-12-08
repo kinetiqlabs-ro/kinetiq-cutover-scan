@@ -1,0 +1,4 @@
+client_id = "x"
+name = "f2"
+[access_scopes]
+scopes = "read_products"

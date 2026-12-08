@@ -1,0 +1,12 @@
+model ShopifySession {
+  id String @id
+  shop String
+  accessToken String
+  refreshToken String?
+  refreshTokenExpires DateTime?
+}
+
+model Session {
+  id String @id
+  userId String
+}

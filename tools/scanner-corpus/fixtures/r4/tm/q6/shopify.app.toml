@@ -1,0 +1,5 @@
+[network_access]
+allowed_sources = [
+  # our API
+  "https://api.example.com", # trailing comment
+]

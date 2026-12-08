@@ -1,0 +1,6 @@
+[project]
+name = "app"
+dependencies = [
+  "fastapi[standard,all]>=0.110",  # see [docs] ]
+  'ShopifyAPI>=12.0',
+]

@@ -1,0 +1,6 @@
+[project]
+name = "app"
+dependencies = [
+  "uvicorn[standard]>=0.30",
+  "ShopifyAPI>=12.0",
+]

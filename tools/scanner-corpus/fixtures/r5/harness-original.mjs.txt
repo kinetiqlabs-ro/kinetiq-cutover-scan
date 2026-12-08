@@ -1,0 +1,29 @@
+// usage: node harness.mjs cases.mjs [filter]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+// the scanner: SCANNER=<path>, else scanner/ next to tools/ (kit repository) or the file at the repository root (public scanner repository)
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SCANNER = process.env.SCANNER || [path.resolve(HERE, '../../../../scanner/kinetiq-cutover-scan.mjs'), path.resolve(HERE, '../../../../kinetiq-cutover-scan.mjs')].find((p) => fs.existsSync(p));
+const { scan } = await import(pathToFileURL(SCANNER).href);
+const casesFile = path.resolve(process.argv[2]);
+const filter = process.argv[3];
+const { cases } = await import(pathToFileURL(casesFile).href);
+const base = path.join(path.dirname(casesFile), 'fx', path.basename(casesFile, '.mjs'));
+for (const c of cases) {
+  if (filter && !c.name.includes(filter)) continue;
+  const dir = path.join(base, c.name);
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const [rel, body] of Object.entries(c.files)) {
+    const p = path.join(dir, rel);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, body.replace(/°/g, String.fromCharCode(96)).replace(/¬/g, String.fromCharCode(92)).replace(/§/g, String.fromCharCode(36)));
+  }
+  const r = scan(dir);
+  const exit = r.counts.high > 0 ? 1 : 0;
+  const fl = r.findings.filter((f) => f.severity !== 'info' || c.showInfo !== false)
+    .map((f) => `${f.severity[0].toUpperCase()} ${f.id} ${f.file}:${f.line}`);
+  console.log(`--- ${c.name}  exit=${exit}  expect: ${c.expect}`);
+  for (const l of fl) console.log('    ' + l);
+  if (!fl.length) console.log('    (no findings) tokenCodeFound=' + r.tokenCodeFound);
+}

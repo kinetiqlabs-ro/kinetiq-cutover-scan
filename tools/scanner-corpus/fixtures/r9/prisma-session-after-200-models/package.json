@@ -1,0 +1,1 @@
+{ "dependencies": { "@shopify/shopify-app-react-router": "^4.0.6", "@shopify/shopify-app-session-storage-prisma": "^8.0.0" } }

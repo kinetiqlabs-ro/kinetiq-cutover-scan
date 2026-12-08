@@ -1,0 +1,1 @@
+{ "name": "web", "dependencies": { "@shopify/shopify-app-react-router": "^4.0.6", "@acme/config": "workspace:*" } }

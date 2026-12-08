@@ -1,0 +1,12 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": { "name": "root" },
+    "apps/web": { "name": "web", "dependencies": { "@shopify/shopify-app-remix": "^6.0.6" } },
+    "apps/other": { "name": "other", "dependencies": { "@shopify/shopify-app-remix": "6.0.4" } },
+  },
+  "packages": {
+    "@shopify/shopify-app-remix": ["@shopify/shopify-app-remix@6.0.4", "", {}, "sha512-x"],
+    "web/@shopify/shopify-app-remix": ["@shopify/shopify-app-remix@6.0.6", "", {}, "sha512-y"],
+  }
+}

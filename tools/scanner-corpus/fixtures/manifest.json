@@ -1,0 +1,4338 @@
+{
+  "note": "Expectations are the latest review judgement (round 5 wins); see README.md of this folder.",
+  "units": {
+    "r3/cond-flag": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/const-url": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/gen-types": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/go-ok": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/jwt-aud": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r3/lib-noref": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/lock-bun-ws": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_REMIX_LIB_OLD"
+      ]
+    },
+    "r3/lock-npm-ws": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/lock-npm-ws-nested": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_REMIX_LIB_OLD"
+      ]
+    },
+    "r3/lock-pnpm-ws": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/lock-yarn-berry": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/lock-yarn1-crlf": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/mono-A-and-B": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "medium",
+          "file": "apps/b/src/auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_LIB_CALL@apps/b/src/auth.js"
+      ]
+    },
+    "r3/mono-B-alone": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "medium",
+          "file": "apps/b/src/auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_LIB_CALL@apps/b/src/auth.js"
+      ]
+    },
+    "r3/noref-alone": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/noref-google": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/noref-otherapp": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/php-ok": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/py-docstring": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/py-ok": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r3/ruby-hand": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "app/services/oauth.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@app/services/oauth.rb"
+      ]
+    },
+    "r3/ruby-heredoc-doc": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/schema-json": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/schema-sdl": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/shopify-api-v5": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_API_LIB_OLD",
+          "severity": "high"
+        },
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/shopify-api-v7-callback": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_API_LIB_OLD",
+          "severity": "high"
+        },
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_LIB_CALL"
+      ]
+    },
+    "r3/src-blogspot": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/src-cf": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/src-co-uk": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/src-upper-tld": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/src-vercel": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/str-gql": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r3/str-rest": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-cloudfront-own": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-comment-bracket": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-crlf": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-empty": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-inline-both": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-myshopify-io": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-nav-only": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-nospace": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-p443": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-port-wss": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-punycode": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-quoted-dotted": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-s3-vhost": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-trailing-dot": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-trailing-slash": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_ENTRY",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/toml-wildcard": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r3/two-close": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@auth.js"
+      ]
+    },
+    "r3/two-req": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@auth.js"
+      ]
+    },
+    "r4/c1": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/c2": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/c3": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/c4": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r4/c5": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r4/e2": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/e3": {
+      "exit": 0,
+      "mustHave": [],
+      "clean": true,
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM",
+        "TOKEN_EXPIRING_ZERO",
+        "SCRIPTTAG_GQL_WRITE"
+      ],
+      "generate": {
+        "node_modules/x/a.js": "fetch(`https://${shop}/admin/oauth/access_token`, { method: 'POST', body: JSON.stringify({ client_secret: SECRET, code, expiring: 0 }) });\nadmin.graphql(`mutation { scriptTagCreate(input: { src: \"https://x\" }) { scriptTag { id } } }`);\n"
+      }
+    },
+    "r4/e4": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/f1": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "app/routes/auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@app/routes/auth.js"
+      ]
+    },
+    "r4/f1b": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "app/routes/auth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@app/routes/auth.js"
+      ]
+    },
+    "r4/f2": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/f3": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r4/f3b": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r4/g1": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/g2": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/go1": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r4/jn": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/k1": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/lk/alias": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_REACT_ROUTER_LIB_OLD"
+      ]
+    },
+    "r4/lk/berry": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/lk/bun": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/lk/gtlt": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/lk/npmv1": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/lk/pnpm9": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/lk/pre": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_REACT_ROUTER_LIB_OLD"
+      ]
+    },
+    "r4/lk/tilde": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_REACT_ROUTER_LIB_OLD"
+      ]
+    },
+    "r4/mono": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/p1": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/p2": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/p3": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/p4": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/php1": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/rs1": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "app/jobs/sync.server.ts"
+        },
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "app/jobs/sync2.server.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q1": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/tm/q10": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/tm/q11": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q12": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q2": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/tm/q3": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/tm/q4": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q5": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q6": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r4/tm/q7": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q8": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r4/tm/q9": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r5/a/const-replace-js": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@oauth.js"
+      ]
+    },
+    "r5/a/const-sub-ruby": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "app/oauth.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@app/oauth.rb"
+      ]
+    },
+    "r5/a/docstring-one-word": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/a/export-default-scripttag": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "install.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST@install.js",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/a/google-refresh-silences": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH@oauth.js"
+      ]
+    },
+    "r5/a/instagram-oauth": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/a/merged-conditional-const": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/a/merged-same-name-other-fn": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@oauth.js"
+      ]
+    },
+    "r5/a/php-alias-oauth": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "src/Auth.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/a/php-method-defaults": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/a/refresh-in-other-file": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium",
+          "file": "routes/callback.js"
+        },
+        {
+          "id": "TOKEN_EXPIRING_ELSEWHERE",
+          "severity": "medium",
+          "file": "lib/urls.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r5/a/refresh-py-other-file": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium",
+          "file": "app/views.py"
+        },
+        {
+          "id": "TOKEN_EXPIRING_ELSEWHERE",
+          "severity": "medium",
+          "file": "app/shopify_urls.py"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH"
+      ]
+    },
+    "r5/a/scripttag-code-after-string": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "install.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST@install.js"
+      ]
+    },
+    "r5/a/stripe-client-secret-expiring": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_REFRESH"
+      ]
+    },
+    "r5/b/inline-exchange-plain": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/b/py-shared-exchange": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/b/same-name-install-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@oauth.js"
+      ]
+    },
+    "r5/b/shared-const-exchange-json": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/b/shared-const-exchange-urlsp": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/c/body-var-spread-code": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/c/body-var-spread-exchange": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/c/const-new-url": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM@oauth.js"
+      ]
+    },
+    "r5/c/const-via-object": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/exported-const-other-file": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/js-prompt-one-word": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/c/py-docstring-twowords": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r5/c/toml-apostrophe-literal": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/toml-dotted-in-table": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/toml-hash-in-multiline": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/toml-inline-multiline": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/c/toml-subtable-before": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/d/go-sprintf": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/d/js-template-var": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/d/php-var": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/d/py-fstring-var": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/d/ruby-httparty-var": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r5/e/append-code-destructure": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/e/form-set-go": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/e/py-data-code-assign": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r5/f/laravel-env-testing-only": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "composer.json"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/f/okta-tokenmanager": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "jobs/sync.js"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r5/f/pkce-offline-logs-user": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_ONLINE_ONLY",
+        "high:TOKEN_NO_EXPIRING_PARAM@oauth.js"
+      ]
+    },
+    "r6/item15-pkce-online-uses-user": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ONLINE_ONLY",
+          "severity": "info",
+          "file": "oauth.js"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item16-getaccesstoken-unresolved": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "sync.mjs"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item16-tokenmanager-imported": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r6/item17-two-shopifyapp-calls": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_OK",
+          "severity": "info",
+          "file": "app/shopify.server.ts"
+        },
+        {
+          "id": "TOKEN_FLAG_OK",
+          "severity": "info",
+          "file": "lib-harness.mjs"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item19-foreign-tokenmanager": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_REFRESH",
+          "severity": "medium",
+          "file": "oauth.mjs"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_REFRESH@oauth.mjs"
+      ]
+    },
+    "r6/item2-zero-exported-constant-ts": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "file": "src/oauth.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item2-zero-inline-const-no-literal-ts": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "file": "oauth.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item2-zero-through-class-constant": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "file": "src/Api.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r6/item4-url-builder-with-client-credentials": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium",
+          "file": "config.py"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r6/item5-foreign-oauth-base": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM",
+        "TOKEN_ENDPOINT_UNRESOLVED"
+      ]
+    },
+    "r7/declared-const-never-used": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium",
+          "file": "src/constants.js",
+          "line": 1
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/go-shopify-fork-import": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "src/shopify.go",
+          "line": 6
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/elixir-moduledoc-endpoint": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium",
+          "line": 10
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_ENDPOINT_UNRESOLVED#3",
+        "TOKEN_ENDPOINT_UNRESOLVED#7",
+        "TOKEN_EXPIRING_UNCERTAIN"
+      ]
+    },
+    "r7/expiring-literal-zero-string": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "line": 1
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/expiring-zero-in-merged-object": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_UNCERTAIN",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_EXPIRING_ZERO"
+      ]
+    },
+    "r7/exported-const-compared-sent-elsewhere": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_ENDPOINT_UNRESOLVED",
+          "severity": "medium",
+          "file": "src/constants.js",
+          "line": 1
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r7/graphql-prose": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r7/graphql-real-operations": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "q.graphql"
+        },
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "a.js"
+        },
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "b.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/koa-shopify-auth-declared": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "server.js"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_AUTH_LIB@package.json"
+      ]
+    },
+    "r7/koa-shopify-auth-undeclared": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "server.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ]
+    },
+    "r7/library-call-without-expiring": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_LIB_CALL"
+      ]
+    },
+    "r7/old-shopify-api-auth-declared": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_LIB_CALL",
+          "severity": "high"
+        },
+        {
+          "id": "TOKEN_API_LIB_OLD",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/order-status-cleanup-read": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS",
+        "SCRIPTTAG_REST"
+      ]
+    },
+    "r7/order-status-in-write-body-variable": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "line": 10
+        },
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "line": 13
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS#1",
+        "SCRIPTTAG_ORDER_STATUS#4",
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r7/order-status-unrelated-dict-key": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r7/python-docstring-endpoint": {
+      "exit": 0,
+      "clean": true,
+      "mustHave": [],
+      "mustNotHave": []
+    },
+    "r7/ruby-context-graphql-client-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_MISSING",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_RUBY_FLAG_MISSING"
+      ]
+    },
+    "r7/ruby-context-with-library-oauth": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/shopify-api-node-write-declared": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 4
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/shopify-api-node-write-undeclared": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r7/socialite-provider-declared": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "Provider.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r7/url-variable-post-at-the-post-line": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "line": 9
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST@app.py#2",
+        "SCRIPTTAG_REST@app.py#7",
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r7/url-variable-reassigned": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST"
+      ]
+    },
+    "r8/gql-template-prettier": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/routes/app._index.tsx"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/routes/app._index.tsx"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/gql-python-arg-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/client.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/gql-admin-client-cleanup": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_DELETE",
+          "severity": "info",
+          "file": "app/cleanup.server.ts"
+        },
+        {
+          "id": "SCRIPTTAG_GQL_QUERY",
+          "severity": "low",
+          "file": "app/cleanup.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r8/orm-mongoose-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "services/record.js"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "medium",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r8/orm-activerecord-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/jobs/audit_job.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r8/orm-eloquent-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/Http/Controllers/AuditController.php"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r8/orm-new-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "src/store.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r8/orm-activerecord-save": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/services/sync.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r8/lib-node-rest-resource": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "web/install.js"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "web/install.js"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/lib-ruby-doc-style": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/services/installer.rb"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/services/installer.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/lib-python-doc-style": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/install.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/lib-go-client": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "internal/install/install.go"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "internal/install/install.go"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/lib-php-resource": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/Install.php"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/Install.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/ruby-noparen-unrelated-order-status": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/services/installer.rb"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r8/prisma-custom-table": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r8/prisma-other-storage-session-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r8/prisma-default-table-no-refresh": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "high",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/prisma-nonliteral-table": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r8/flag-spread-in-future": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r8/flag-imported-config": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r8/flag-missing-literal-config": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/laravel-json-scripttags-key": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_RUBY_CONFIG"
+      ]
+    },
+    "r8/laravel-config-scripttags": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_RUBY_CONFIG",
+          "severity": "high",
+          "file": "config/shopify-app.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/shopify-app-config-scripttags": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_RUBY_CONFIG",
+          "severity": "high",
+          "file": "config/initializers/shopify_app.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r8/ruby-shopifyapp-string-literal": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_MISSING",
+          "severity": "medium",
+          "file": "config/initializers/shopify.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_RUBY_FLAG_MISSING"
+      ]
+    },
+    "r8/manifest-keyword-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "src/tags.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r8/python-optional-dependency": {
+      "exit": 0,
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ]
+    },
+    "r8/network-access-medium-write": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "medium",
+          "file": "shopify.app.toml"
+        },
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "web/install.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r8/composer-lock-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "app/Auth.php"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ]
+    },
+    "r8/readme-line-is-not-a-kit": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_FALSE",
+          "severity": "high",
+          "file": "apps/shop/server.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/remix-rest-resource": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.install.tsx"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r9/py-extras-token-lib": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "app/oauth.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/py-extras-scripttag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/setup-py-extras": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "app/oauth.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/pyproject-inline-deps": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "app/oauth.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gemfile-paren-gem": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/services/install.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/spread-scopes-array": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r9/spread-webhooks-object": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r9/spread-hook-body": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r9/spread-billing-object": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r9/spread-top-level-call": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r9/spread-top-level-flag-false": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_FALSE",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-py-list-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/client.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-py-dict-colon-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/client.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-elixir-pipe": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "lib/app/install.ex"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-php-heredoc-arg-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/Install.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-ruby-heredoc-arg-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/services/install.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-php-heredoc-assigned": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/Install.php"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-py-docstring-real": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/gql-ts-prose-prompt": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/prisma-scripttag-model-node": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "src/record.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r9/prisma-db-scripttag-update": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/models/tags.server.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/ts-alias-import-own-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/sync.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/php-alias-import-eloquent": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/Jobs/Mirror.php"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/go-ent-entity": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "internal/store/store.go"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/prisma-nonliteral-table-other-name": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r9/prisma-brace-in-default": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r9/prisma-options-variable": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r9/prisma-session-after-200-models": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "high",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/js-key-named-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "web/install.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r9/py-self-attr-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/install.py",
+          "line": 7
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/react-router-rest-resource": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.install.tsx"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/express-rest-resource": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "web/index.js"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/remix-rest-resource-not-declared": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/install.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/pyproject-extras-comment-bracket": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "app/oauth.py"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/pyproject-extras-optional-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "app/oauth.py"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ]
+    },
+    "r9/gemfile-paren-gem-version-only": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/services/install.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/spread-nested-and-top-level": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r9/spread-in-future-object": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r9/gql-ruby-heredoc-no-parens": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/services/install.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-ruby-puts-heredoc": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/gql-php-echo-heredoc": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/gql-go-raw-string-own-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "install.go"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/gql-py-docstring-after-def-with-colon": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/gql-js-prompt-template-with-call": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r9/go-struct-expiring-zero": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "file": "shopify.go"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/go-struct-expiring-one": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_EXPIRING_ZERO"
+      ]
+    },
+    "r9/go-struct-expiring-zero-not-a-token-request": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_EXPIRING_ZERO",
+        "TOKEN_EXPIRING_UNCERTAIN"
+      ]
+    },
+    "r9/csharp-object-expiring-zero": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "high",
+          "file": "Exchange.cs"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/node-client-in-prisma-file": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/install.js"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/js-require-alias-own-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/sync.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/py-alias-import-own-model": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "app/sync.py"
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r9/go-ent-update-and-create-with-ctx": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "internal/shop/shop.go"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST@internal/store/store.go"
+      ]
+    },
+    "r9/prisma-options-spread": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r9/prisma-literal-options-default-table": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "high",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/js-this-attr-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "web/install.js"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "web/install.js",
+          "line": 5
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/ruby-ivar-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/services/install.rb"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/services/install.rb",
+          "line": 5
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r9/py-key-named-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r9/ruby-raw-shopify-token": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "app/jobs/sync_job.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r9/ruby-raw-shopify-token-hash-rocket": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "app/services/client.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r9/ruby-with-shopify-session-ok": {
+      "exit": 0,
+      "mustHave": [],
+      "mustNotHave": [
+        "TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r9/ruby-context-setup-double-splat": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "config/initializers/shopify_api.rb"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_RUBY_FLAG_MISSING",
+        "TOKEN_RUBY_FLAG_MISSING"
+      ]
+    },
+    "r9/ruby-context-setup-variable": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "config/initializers/shopify_api.rb"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_RUBY_FLAG_MISSING"
+      ]
+    },
+    "r9/ruby-context-setup-literal-with-splat": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "config/initializers/shopify_api.rb"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_RUBY_FLAG_MISSING"
+      ]
+    },
+    "r9/ruby-context-setup-literal-keys-only": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_MISSING",
+          "severity": "high",
+          "file": "config/initializers/shopify_api.rb"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r10/rest-instance-delete-only-template": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "NETWORK_ACCESS_MISSING",
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r10/rest-instance-reload-only-shopify-api": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low",
+          "file": "web/cleanup.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r10/rest-instance-delete-then-save-in-one-file": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 9
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST@app/routes/app.tags.tsx#5"
+      ]
+    },
+    "r10/rest-instance-chained-save": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        }
+      ]
+    },
+    "r10/rest-instance-prettier-multiline-save": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        }
+      ]
+    },
+    "r10/rest-instance-prettier-chain-save-on-next-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        }
+      ]
+    },
+    "r10/rest-instance-payload-multiline-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 7
+        }
+      ]
+    },
+    "r10/rest-instance-ternary-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 5
+        }
+      ]
+    },
+    "r10/ruby-instance-delete-only": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r10/ruby-instance-save": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/services/install.rb",
+          "line": 3
+        }
+      ]
+    },
+    "r10/ruby-instance-chained-save-ternary-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/services/install.rb",
+          "line": 3
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/services/install.rb",
+          "line": 3
+        }
+      ]
+    },
+    "r10/python-instance-destroy-only": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r10/python-instance-save": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py",
+          "line": 4
+        }
+      ]
+    },
+    "r10/node-order-status-multiline-create": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 4
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 7
+        }
+      ]
+    },
+    "r10/node-order-status-ternary-variable": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 4
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 7
+        }
+      ]
+    },
+    "r10/go-shopify-multiline-order-status": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "install.go"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "install.go",
+          "line": 9
+        }
+      ]
+    },
+    "r10/order-status-ternary-keys-and-constants": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/install.js",
+          "line": 5
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r10/order-status-python-validation-set-and-literal": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/tags.py",
+          "line": 7
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_ORDER_STATUS"
+      ]
+    },
+    "r10/order-status-real-set-payload-still-found": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/tags.py",
+          "line": 5
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/tags.py",
+          "line": 4
+        }
+      ]
+    },
+    "r10/sequelize-db-scripttag-create": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "server/record.js",
+          "line": 3
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST",
+        "high:NETWORK_ACCESS_MISSING"
+      ]
+    },
+    "r10/models-scripttag-create-with-api-node-declared": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "server/record.js",
+          "line": 2
+        }
+      ],
+      "mustNotHave": [
+        "high:SCRIPTTAG_REST"
+      ]
+    },
+    "r10/node-client-in-file-that-uses-prisma": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "server/install.js",
+          "line": 6
+        }
+      ]
+    },
+    "r10/py-docstring-after-quoted-return-annotation": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r10/py-docstring-after-quoted-param-default-and-if": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r10/py-dict-key-query-own-line-still-found": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/tags.py"
+        }
+      ]
+    },
+    "r10/gql-field-line-before-operation": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 10
+        }
+      ]
+    },
+    "r10/gql-sentence-before-operation-still-prose": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r10/future-quoted-key-spread": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/spread-member-index": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/spread-after-regex-literal-with-quote": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/spread-then-literal-future-without-flag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r10/literal-future-then-spread-stays-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/spread-inside-future-after-literal": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_DYNAMIC",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/prisma-tablename-shorthand": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r10/prisma-default-and-variable-storages": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "high",
+          "file": "prisma/schema.prisma",
+          "line": 1
+        }
+      ]
+    },
+    "r10/python-parenthesised-import-scripttag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/install.py",
+          "line": 7
+        }
+      ]
+    },
+    "r10/php-group-use-scripttag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/Install.php",
+          "line": 5
+        }
+      ]
+    },
+    "r10/ruby-setup-quoted-symbol-keys": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_RUBY_FLAG_MISSING",
+          "severity": "high",
+          "file": "config/initializers/shopify_api.rb"
+        }
+      ]
+    },
+    "r10/shopifyapp-example-in-json-is-not-config": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_FLAG_MISSING",
+        "TOKEN_FLAG_DYNAMIC"
+      ]
+    },
+    "r10/custom-single-merchant-no-flag": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ],
+      "mustContain": [
+        "applies to public apps and to custom apps created on or after 2026-12-01; custom apps created before then can keep non-expiring tokens"
+      ]
+    },
+    "r10/custom-shopify-admin-flag-false": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_FALSE",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_FALSE"
+      ]
+    },
+    "r10/custom-single-merchant-string-value": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/custom-express-below-8": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_EXPRESS_LIB_OLD"
+      ]
+    },
+    "r10/custom-prisma-session-model-without-refresh-columns": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_NO_REFRESH_COLUMNS",
+          "severity": "medium",
+          "file": "prisma/schema.prisma"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_NO_REFRESH_COLUMNS"
+      ]
+    },
+    "r10/custom-single-merchant-scripttag-write-stays-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        },
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx"
+        },
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r10/public-app-store-distribution-no-flag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r10/custom-distribution-only-in-a-ternary-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r10/custom-distribution-word-in-a-comment-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r10/prisma-storage-7-locked": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r10/prisma-storage-6-range-no-lock": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r10/prisma-storage-8-ok": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_PRISMA_STORAGE_OLD"
+      ]
+    },
+    "r10/prisma-storage-range-allows-8-locked-at-8": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_PRISMA_STORAGE_OLD"
+      ]
+    },
+    "r10/prisma-storage-open-range-no-lock": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_PRISMA_STORAGE_OLD"
+      ]
+    },
+    "r10/prisma-storage-7-in-custom-app": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_PRISMA_STORAGE_OLD"
+      ]
+    },
+    "r10/prisma-storage-7-declared-without-template-library": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r10/raw-session-js-row-token": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "jobs/sync.js",
+          "line": 4
+        }
+      ]
+    },
+    "r10/raw-session-js-prettier-multiline": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "jobs/sync.js",
+          "line": 3
+        }
+      ]
+    },
+    "r10/raw-session-js-env-literal-and-refresh-aware-are-fine": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r11/custom-express-is-custom-store-app": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_EXPRESS_LIB_OLD"
+      ],
+      "mustContain": [
+        "isCustomStoreApp: true"
+      ]
+    },
+    "r11/custom-express-second-call-is-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r11/custom-store-app-shopify-api-below-12": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_API_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_API_LIB_OLD"
+      ]
+    },
+    "r11/public-app-with-a-custom-script-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r11/distribution-word-in-a-hook-body-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r11/custom-app-explicit-expiring-zero-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_ZERO",
+          "severity": "medium",
+          "file": "app/lib/token.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_EXPIRING_ZERO"
+      ],
+      "mustContain": [
+        "configured as a custom app"
+      ]
+    },
+    "r11/custom-app-remix-lib-old-is-medium-without-deadline": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_REMIX_LIB_OLD"
+      ],
+      "mustContain": [
+        "configured as a custom app"
+      ]
+    },
+    "r11/node-scripttag-create-on-the-next-line": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/provider.js",
+          "line": 5
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "src/provider.js"
+        }
+      ]
+    },
+    "r11/node-scripttag-update-on-the-next-line-spaces": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "src/provider.js"
+        }
+      ]
+    },
+    "r11/go-scripttag-create-after-a-dot-and-newline": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "main.go"
+        }
+      ]
+    },
+    "r11/ts-type-annotation-before-new-scripttag": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx",
+          "line": 3
+        }
+      ]
+    },
+    "r11/ternary-display-scope-over-several-lines": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "app/tags.js"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/tags.js"
+        }
+      ]
+    },
+    "r11/gql-write-with-order-status-points-to-the-order-status-fix": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx"
+        },
+        {
+          "id": "SCRIPTTAG_ORDER_STATUS",
+          "severity": "high",
+          "file": "app/routes/app.tags.tsx"
+        }
+      ],
+      "mustContain": [
+        "follow the SCRIPTTAG_ORDER_STATUS finding"
+      ],
+      "mustNotHave": []
+    },
+    "r11/custom-app-network-access-missing-says-why-it-stays-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "NETWORK_ACCESS_MISSING",
+          "severity": "high",
+          "file": "shopify.app.toml"
+        }
+      ],
+      "mustContain": [
+        "outside the developer's own organization"
+      ]
+    },
+    "r11/raw-session-in-the-load-session-method-of-a-storage": {
+      "exit": 0,
+      "clean": true
+    },
+    "r11/raw-header-with-the-token-from-the-oauth-response": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_RAW_SESSION_USE"
+      ]
+    },
+    "r11/raw-header-with-a-stored-token-still-found": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "jobs/sync.js"
+        }
+      ]
+    },
+    "r12/remix-top-level-iscustomstoreapp-with-appstore-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.js"
+        }
+      ]
+    },
+    "r12/remix-api-iscustomstoreapp-with-appstore-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "high",
+          "file": "app/shopify.server.ts"
+        }
+      ]
+    },
+    "r12/remix-distribution-shopify-admin-is-custom": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_FLAG_MISSING",
+          "severity": "medium",
+          "file": "app/shopify.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_FLAG_MISSING"
+      ]
+    },
+    "r12/express-distribution-single-merchant-stays-public": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r12/express-custom-with-a-regex-literal-holding-a-quote": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_EXPRESS_LIB_OLD"
+      ]
+    },
+    "r12/express-below-8-fix-names-the-flag-and-the-express-5-peer": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPRESS_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ],
+      "mustContain": [
+        "8.0.0 added the `future.expiringOfflineAccessTokens` flag",
+        "needs Express 5 as a peer dependency"
+      ]
+    },
+    "r12/postgresql-storage-below-6-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_STORAGE_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ]
+    },
+    "r12/mysql-and-sqlite-storage-6-are-fine": {
+      "exit": 0,
+      "mustNotHave": [
+        "TOKEN_SESSION_STORAGE_OLD"
+      ]
+    },
+    "r12/mysql-storage-below-6-in-a-custom-app-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_SESSION_STORAGE_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_SESSION_STORAGE_OLD"
+      ]
+    },
+    "r12/express-custom-store-app-scripttag-fix-says-theme": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "tags.js"
+        }
+      ],
+      "mustContain": [
+        "cannot use theme app extensions: move the script into your theme itself (kit decision guide, section 6)"
+      ]
+    },
+    "r12/express-public-app-scripttag-fix-says-app-embed-block": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_GQL_WRITE",
+          "severity": "high",
+          "file": "tags.js"
+        }
+      ],
+      "mustContain": [
+        "app embed block"
+      ]
+    },
+    "r12/express-raw-session-fix-names-ensure-valid-offline-session": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_RAW_SESSION_USE",
+          "severity": "medium",
+          "file": "jobs/sync.js"
+        }
+      ],
+      "mustContain": [
+        "shopify.ensureValidOfflineSession(shop)"
+      ]
+    },
+    "r12/node-scripttag-destructured-from-the-client": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "tags.js",
+          "line": 4
+        }
+      ]
+    },
+    "r12/node-scripttag-bracket-form": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "tags.js",
+          "line": 3
+        }
+      ]
+    },
+    "r12/scripttag-destructured-from-prisma-is-not-a-write": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_REST"
+      ]
+    },
+    "r12/folder-named-with-node-modules-is-vendored": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_GQL_WRITE"
+      ]
+    },
+    "r12/quoted-match-has-no-line-break": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "tags.js"
+        }
+      ],
+      "mustContain": [
+        ".scriptTag .create("
+      ]
+    },
+    "r12/abandoned-laravel-package-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "composer.json",
+          "line": 4
+        }
+      ],
+      "mustContain": [
+        "abandoned at v17.3.2; never requests expiring tokens; move to kyon147/laravel-shopify >= 25.2.0 with expiring_offline_tokens on"
+      ]
+    },
+    "r13/remix-flag-set-below-the-first-flag-version-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ],
+      "mustContain": [
+        "is older than 4.1.0, the first version with future.expiringOfflineAccessTokens"
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_OK"
+      ]
+    },
+    "r13/remix-range-below-the-first-flag-version-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_OK"
+      ]
+    },
+    "r13/remix-flag-set-at-the-first-flag-version-is-not-high": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        },
+        {
+          "id": "TOKEN_FLAG_OK",
+          "severity": "info"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_REMIX_LIB_OLD"
+      ]
+    },
+    "r13/react-router-flag-set-below-the-first-flag-version-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_REACT_ROUTER_LIB_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_FLAG_OK"
+      ]
+    },
+    "r13/custom-remix-flag-set-below-the-first-flag-version-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_REMIX_LIB_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_REMIX_LIB_OLD"
+      ]
+    },
+    "r13/scripttag-destructured-from-prisma-client-is-not-a-write": {
+      "exit": 0,
+      "mustNotHave": [
+        "SCRIPTTAG_REST"
+      ],
+      "clean": true
+    },
+    "r13/scripttag-destructured-from-a-shopify-client-named-client-is-a-write": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "high",
+          "file": "tags.js"
+        }
+      ]
+    },
+    "r13/laravel-library-25-flag-on-reminds-stored-tokens": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_OK",
+          "severity": "info",
+          "file": "composer.json"
+        }
+      ],
+      "mustContain": [
+        "Stored tokens of existing installs still need migrating",
+        "shopify-app:migrate-expiring-offline-tokens"
+      ],
+      "mustNotHave": []
+    },
+    "r13/laravel-library-flag-off-names-the-migrator": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "composer.json"
+        }
+      ],
+      "mustContain": [
+        "Do not run another migrator alongside it",
+        "GHSA-vj26-42vf-4x4v",
+        "needs kyon147/laravel-shopify 25.2.0 or later"
+      ],
+      "mustNotHave": []
+    },
+    "r14/laravel-old-with-install-step-subclass-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "composer.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ],
+      "mustContain": [
+        "seems to replace the package's install step"
+      ]
+    },
+    "r14/laravel-old-with-binding-over-install-shop-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "composer.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ],
+      "mustContain": [
+        "seems to replace the package's install step"
+      ]
+    },
+    "r14/laravel-old-with-own-expiring-code-exchange-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "medium",
+          "file": "composer.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_AUTH_LIB"
+      ],
+      "mustContain": [
+        "seems to replace the package's install step"
+      ]
+    },
+    "r14/laravel-old-without-own-install-step-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_AUTH_LIB",
+          "severity": "high",
+          "file": "composer.json"
+        }
+      ],
+      "mustNotHave": []
+    },
+    "r14/scripttag-write-with-path-in-url-helper-fetch": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "tag.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST_READ@tag.js"
+      ]
+    },
+    "r14/scripttag-write-with-path-in-url-helper-axios": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "tag.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST_READ@tag.js"
+      ]
+    },
+    "r14/scripttag-write-with-url-helper-in-a-variable": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "tag.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST_READ@tag.js"
+      ]
+    },
+    "r14/scripttag-write-with-new-url": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "tag.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST_READ@tag.js"
+      ]
+    },
+    "r14/scripttag-write-python-requests-url-helper": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST",
+          "severity": "medium",
+          "file": "tag.py"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST_READ@tag.py"
+      ]
+    },
+    "r14/scripttag-read-with-path-in-url-helper-stays-low": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "SCRIPTTAG_REST_READ",
+          "severity": "low",
+          "file": "tag.js"
+        }
+      ],
+      "mustNotHave": [
+        "SCRIPTTAG_REST@tag.js"
+      ]
+    },
+    "r14/urn-constant-split-by-prettier-is-a-name": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_EXPIRING_OK",
+          "severity": "info",
+          "file": "migrate.server.ts"
+        }
+      ],
+      "mustNotHave": [
+        "TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r14/urn-as-a-key-value-on-its-own-line-is-a-request": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_NO_EXPIRING_PARAM",
+          "severity": "medium",
+          "file": "exchange.js"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_NO_EXPIRING_PARAM"
+      ]
+    },
+    "r14/prisma-storage-old-and-declared-but-unused-is-medium": {
+      "exit": 0,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "medium",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": [
+        "high:TOKEN_PRISMA_STORAGE_OLD"
+      ]
+    },
+    "r14/prisma-storage-old-and-used-is-high": {
+      "exit": 1,
+      "mustHave": [
+        {
+          "id": "TOKEN_PRISMA_STORAGE_OLD",
+          "severity": "high",
+          "file": "package.json"
+        }
+      ],
+      "mustNotHave": []
+    }
+  }
+}

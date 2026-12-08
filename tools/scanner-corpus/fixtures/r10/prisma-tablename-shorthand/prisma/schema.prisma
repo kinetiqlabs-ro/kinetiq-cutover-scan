@@ -1,0 +1,6 @@
+model Session {
+  id String @id
+}
+model ShopifySession {
+  id String @id
+}

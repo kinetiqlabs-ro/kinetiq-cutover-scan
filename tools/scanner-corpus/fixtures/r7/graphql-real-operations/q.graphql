@@ -1,0 +1,3 @@
+mutation Add($input: ScriptTagInput!) {
+  scriptTagCreate(input: $input) { scriptTag { id } }
+}

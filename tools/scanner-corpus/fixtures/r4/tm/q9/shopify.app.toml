@@ -1,0 +1,4 @@
+[network_access]
+allowed_sources = ["https://api.example.com"]
+[network_access]
+allowed_navigation_hosts = []
