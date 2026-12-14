@@ -3,6 +3,7 @@
 //   * non-expiring offline access tokens (delisting 2027-01-01, Admin API 403 on 2027-04-01)
 //   * ScriptTag usage (storefront injection stops 2027-03-01)
 //   * missing / malformed [network_access] allowed_sources in shopify.app*.toml (deploys rejected 2026-12-08)
+//   * Shopify libraries without the December 2026 ID token validation patch, and hand-written ID token checks without the admin issuer
 // Zero dependencies. Reads files only; makes no network calls; never prints or sends token values.
 // Sources (checked 2026-12-07):
 //   https://shopify.dev/docs/apps/build/authentication-authorization/migrate-to-expiring-offline-access-tokens
@@ -16,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '0.11.0';
+export const VERSION = '0.12.0';
 
 const SKIP_DIRS = new Set([
   'node_modules', '.git', 'dist', 'build', '.next', '.cache', 'coverage', 'vendor',
@@ -102,6 +103,8 @@ function dependencyText(kind, rel, text) {
 // Finding codes in one place: rules that depend on other rules (network access reads the ScriptTag findings)
 // refer to these constants, not to string literals.
 export const ID = Object.freeze({
+  IDTOKEN_ISSUER_UNCHECKED: 'IDTOKEN_ISSUER_UNCHECKED',
+  IDTOKEN_LIB_UNPATCHED: 'IDTOKEN_LIB_UNPATCHED',
   NETWORK_ACCESS_ENTRY: 'NETWORK_ACCESS_ENTRY',
   NETWORK_ACCESS_EXTENSION_ONLY: 'NETWORK_ACCESS_EXTENSION_ONLY',
   NETWORK_ACCESS_MISSING: 'NETWORK_ACCESS_MISSING',
@@ -963,6 +966,43 @@ const LIB_MINIMUMS = [
   ['@shopify/shopify-app-react-router', '4.0.3', '1.1.0', ID.TOKEN_REACT_ROUTER_LIB_OLD],
 ];
 
+// Shopify's ID token validation patch (community.shopify.dev/t/40510, 2026-12-09, and the npm / RubyGems / PyPI / Packagist releases, checked 2026-12-14):
+// the first patched version of each library. No older major got a backport.
+const IDTOKEN_NPM = [
+  ['@shopify/shopify-app-remix', '6.0.8'],
+  ['@shopify/shopify-app-react-router', '4.0.6'],
+  ['@shopify/shopify-app-express', '8.0.8'],
+  ['@shopify/shopify-api', '15.1.4'],
+];
+const IDTOKEN_GEM = '16.4.1'; // shopify_api (shopify_app gets it through its dependency)
+const IDTOKEN_PY = '1.1.1'; // shopifyapp on PyPI
+const IDTOKEN_PHP = '1.1.1'; // shopify/shopify-app-php
+const IDTOKEN_WHY = 'Tokens from checkout and customer account extensions are signed with the same secret as Shopify admin ID tokens, and the versions before the patch do not fully check which of them they were given: a shopper could reach admin or POS routes of the app as a merchant or staff member (Shopify, December 2026)';
+// A checkout or customer account UI extension in a shopify.extension.toml. Shopify Functions also have `purchase.*` targets (`...run`): not these.
+const SHOPPER_EXTENSION = /['"](?:purchase\.[\w.-]{1,100}\.render(?:-before|-after)?|purchase\.address-autocomplete\.[\w.-]{1,40}|customer-account\.[\w.-]{1,120}|Checkout::[\w:]{1,80}|checkout_ui_extension|customer_account_ui_extension)['"]/;
+
+// A hand-written ID token check: a JWT verification (or the decodeSessionToken() of @shopify/shopify-api, which checks signature, time and audience but
+// not the issuer, also in 15.1.4) in a file that never compares the issuer with the shop's `/admin`.
+const JWT_VERIFY_JS = /\bjwt\s*\.\s*verify\s*\(|\bjwtVerify\s*(?:<[^>\n]{0,80}>\s*)?\(/;
+const DECODE_SESSION_TOKEN = /\.\s*decodeSessionToken\s*\(/;
+const JWT_VERIFY_BY_EXT = [[/\.(?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$/, JWT_VERIFY_JS], [/\.rb$/, /\bJWT\s*\.\s*decode\b/], [/\.py$/, /\bjwt\s*\.\s*decode\s*\(/], [/\.php$/, /\bJWT\s*::\s*decode\s*\(/]];
+const DEST_CLAIM = /(?:\.|->)\s*dest\b(?!\s*\()|\[\s*:?['"]?dest['"]?\s*\]|\.(?:get|fetch|dig)\s*\(\s*['"]dest['"]|\{[^{}\n]{0,200}\bdest\b[^{}\n]{0,200}\}\s*=/;
+const ISS_CLAIM = /(?<![A-Za-z])iss(?:uer)?(?![A-Za-z])/i;
+const ADMIN_ISSUER = /\/admin(?![\w/.-])/; // `${dest}/admin`, "/admin"; not a path such as /admin/oauth
+function idTokenIssuerGap(text, rel) {
+  const decode = DECODE_SESSION_TOKEN.exec(text);
+  let m = decode && JWT_VERIFY_BY_EXT[0][0].test(rel) ? decode : null;
+  if (!m) {
+    const rule = JWT_VERIFY_BY_EXT.find(([ext]) => ext.test(rel));
+    m = rule ? rule[1].exec(text) : null;
+    if (!m || !DEST_CLAIM.test(text) || !/shopify/i.test(text)) return null; // `dest` is the shop claim of Shopify's ID token
+  }
+  if (/\badminShopFromClaims\s*\(/.test(text)) return null; // the Kinetiq kit's issuer check
+  const iss = ISS_CLAIM.test(text);
+  if (iss && ADMIN_ISSUER.test(text)) return null;
+  return { index: m.index, viaLibrary: m === decode, iss };
+}
+
 // Does this composer.json require the package (`require` / `require-dev`)? The package's own `"name"` is not a requirement. Text that is not valid JSON
 // falls back to the quoted name followed by a colon (a key).
 function composerRequires(text, name) {
@@ -1291,25 +1331,39 @@ function lockedVersionUncached(absDir, realRoot, pkgName, absRoot, range, ctx) {
   return null;
 }
 
-// Locked version of a Composer package from the composer.lock in the project folder (regular file inside the scanned
-// root, size-capped, counted against the byte budget, parsed once). null when there is no usable lock or no such package.
+// Text of a lockfile in the project folder: a regular file inside the scanned root, size-capped, counted against the byte budget, read once. null when unusable.
+function readProjectLock(absDir, realRoot, name, ctx) {
+  const f = path.join(absDir, name);
+  if (ctx.files.has(f)) return ctx.files.get(f);
+  let text = null;
+  try {
+    const st = fs.lstatSync(f);
+    if (st.isFile() && st.size <= MAX_LOCK_BYTES) {
+      const rel = path.relative(realRoot, fs.realpathSync(f));
+      if (!rel.startsWith('..') && !path.isAbsolute(rel)) {
+        if (ctx.bytes + st.size > ctx.budgetBytes) ctx.skipped++;
+        else { text = fs.readFileSync(f, 'utf8'); ctx.bytes += st.size; }
+      }
+    }
+  } catch { text = null; }
+  ctx.files.set(f, text);
+  return text;
+}
+
+// Locked version of a Python package from the uv.lock or poetry.lock in the project folder (`[[package]]` tables), or null.
+function pythonLockedVersion(absDir, realRoot, pkgName, ctx) {
+  for (const file of ['uv.lock', 'poetry.lock']) {
+    const text = readProjectLock(absDir, realRoot, file, ctx);
+    const m = text ? new RegExp(`^name = "${pkgName}"\\r?\\nversion = "(\\d+\\.\\d+\\.\\d+)`, 'm').exec(text) : null;
+    if (m) return { version: m[1], file };
+  }
+  return null;
+}
+
+// Locked version of a Composer package from the composer.lock in the project folder (parsed once). null when there is no usable lock or no such package.
 function composerLockedVersion(absDir, realRoot, pkgName, ctx) {
   const f = path.join(absDir, 'composer.lock');
-  if (!ctx.files.has(f)) {
-    let text = null;
-    try {
-      const st = fs.lstatSync(f);
-      if (st.isFile() && st.size <= MAX_LOCK_BYTES) {
-        const rel = path.relative(realRoot, fs.realpathSync(f));
-        if (!rel.startsWith('..') && !path.isAbsolute(rel)) {
-          if (ctx.bytes + st.size > ctx.budgetBytes) ctx.skipped++;
-          else { text = fs.readFileSync(f, 'utf8'); ctx.bytes += st.size; }
-        }
-      }
-    } catch { text = null; }
-    ctx.files.set(f, text);
-  }
-  const text = ctx.files.get(f);
+  const text = readProjectLock(absDir, realRoot, 'composer.lock', ctx);
   if (!text) return null;
   if (!ctx.parsed.has(f)) { let j = null; try { j = JSON.parse(text); } catch { j = null; } ctx.parsed.set(f, j); }
   const j = ctx.parsed.get(f);
@@ -2709,10 +2763,22 @@ export function scan(root, { includeTests = false, limits = {} } = {}) {
     declCache.set(key, ok);
     return ok;
   };
+  const pyIdTokenManifests = []; // Python manifests that name shopifyapp: { rel, dir, line, spec }
   for (const e of entries) {
     const f = load(e);
     if (!f) continue;
     filesScanned++;
+    const gap = RAW_CODE_FILE.test(f.rel) ? idTokenIssuerGap(f.text, f.rel) : null;
+    if (gap) {
+      add({ id: ID.IDTOKEN_ISSUER_UNCHECKED, severity: 'medium', area: 'idtoken', file: f.rel, line: f.lineOf(gap.index),
+        message: `${gap.viaLibrary ? 'decodeSessionToken() of @shopify/shopify-api checks the signature, the time claims and the audience, not the issuer (also in the patched 15.1.4)' : 'This file verifies a Shopify ID token (session token) by hand'}, and ${gap.iss ? "the file reads the issuer but no comparison with the shop's `/admin` was found (a hostname match alone is not enough)" : 'no check of the `iss` claim was found in the file'}. Tokens from checkout and customer account extensions carry a valid signature and audience too, so a shopper's token could pass on an admin route. MEDIUM: the check may live in another file, and a route that serves a checkout or customer account extension is meant to accept those tokens.`,
+        fix: 'On admin-only routes accept the token only when `dest` is exactly `https://<shop>.myshopify.com` and `iss` is exactly that value followed by `/admin`; answer 401 otherwise.' });
+    }
+    if (MANIFEST_KINDS.py.test(f.rel)) {
+      const m = /(?:^|[\s"'])shopifyapp\b[ \t]*(?:\[[^\]\n]{0,80}\])?[ \t]*["']?[ \t]*(?:=[ \t]*["'])?([^"'\n;#]{0,80})/im.exec(f.text.replace(/#[^\n]*/g, (c) => ' '.repeat(c.length)));
+      const d = path.posix.dirname(f.rel);
+      if (m) pyIdTokenManifests.push({ rel: f.rel, dir: d === '.' ? '' : d, line: f.lineOf(m.index + m[0].toLowerCase().indexOf('shopifyapp')), spec: m[1].trim() });
+    }
     for (const [kind, mre] of Object.entries(MANIFEST_KINDS)) {
       if (!mre.test(f.rel)) continue;
       let d = path.posix.dirname(f.rel);
@@ -2989,7 +3055,7 @@ export function scan(root, { includeTests = false, limits = {} } = {}) {
         // below 8.0.0 there is no way to ask for expiring tokens through the library
         addOnce({ id: ID.TOKEN_EXPRESS_LIB_OLD, severity: sev, area: 'tokens', file: st.pj.rel, line: st.pj.lineOf(st.pj.text.indexOf('@shopify/shopify-app-express')),
           message: `@shopify/shopify-app-express ${st.shown}. future.expiringOfflineAccessTokens exists from 8.0.0; below that the app requests non-expiring offline tokens.${customNote}`,
-          fix: 'Upgrade @shopify/shopify-app-express to 8.0.0 or later (8.0.0 added the `future.expiringOfflineAccessTokens` flag; from 7.0.0 the package needs Express 5 as a peer dependency, `express ^5.0.0`, so Express 4 route syntax such as "/api/*" has to change), then add `future: { expiringOfflineAccessTokens: true }` to shopifyApp() and `shopify app deploy`.',
+          fix: 'Upgrade @shopify/shopify-app-express to 8.0.8 or later (the first with Shopify\'s ID token validation patch; 8.0.0 added the `future.expiringOfflineAccessTokens` flag; from 7.0.0 the package needs Express 5 as a peer dependency, `express ^5.0.0`, so Express 4 route syntax such as "/api/*" has to change), then add `future: { expiringOfflineAccessTokens: true }` to shopifyApp() and `shopify app deploy`.',
           deadline: dl });
       } else {
         const lmin = LIB_MINIMUMS.find((x) => x[0] === `@shopify/shopify-app-${lib}`);
@@ -3660,7 +3726,7 @@ export function scan(root, { includeTests = false, limits = {} } = {}) {
         if (flagIgnoredLibs.has(`${findingId}|${rel}`)) continue; // the HIGH finding of the same library already says it
         add({ id: findingId, severity: 'medium', area: 'tokens', file: rel, line: lineOf(text.indexOf(pkgName)),
           message: `${pkgName} ${shown}. With expiringOfflineAccessTokens on, authenticate.webhook returns 500 for uninstalled shops (the token refresh fails) in versions below ${fix}, so app/uninstalled and compliance webhooks break. ${fix} is necessary, but not proven sufficient for the invalid_grant a retired refresh token returns (react-router 4.0.6 authenticate.webhook only tolerates 401 invalid_request). ${flagMin} is the minimum for the flag itself.${libCustom ? CUSTOM_APP_NOTE : ''}`,
-          fix: `Upgrade ${pkgName} to ${fix} or later.`,
+          fix: `Upgrade ${pkgName} to ${IDTOKEN_NPM.find(([n]) => n === pkgName)[1]} or later (${fix} has the webhook change, the later version also has Shopify's ID token validation patch).`,
           deadline: libCustom ? undefined : DEADLINES.tokens });
       }
     }
@@ -3695,6 +3761,86 @@ export function scan(root, { includeTests = false, limits = {} } = {}) {
         fix: `Upgrade ${pkgName} to the storage major that matches your @shopify/shopify-api (${majors}) (and ${columns}).${label === 'PostgreSQL' ? ' PostgreSQL storage 9.x refuses to start under NODE_ENV=production without TLS that verifies the certificate and host name (sslmode=verify-full, an ssl option with your CA, or allowInsecureConnection: true on a network you trust).' : ''}`,
         deadline: custom ? undefined : DEADLINES.tokens });
     }
+  }
+
+  // ---------- ID token validation patch (December 2026) ----------
+  // HIGH when the version in use is below the patch for certain AND the app ships a checkout or customer account UI extension (Shopify's criterion for an
+  // affected app). Without such an extension in the folder: MEDIUM (Shopify recommends the upgrade to every app). It applies to custom apps too.
+  // A range that can also install a patched version, with no lockfile to tell, is INFO.
+  const tomlDirs = new Set(kept.filter((f) => APP_TOML.test(f.rel)).map((f) => path.posix.dirname(f.rel)).map((d) => (d === '.' ? '' : d)));
+  const appDirOf = nearestRootIn(tomlDirs);
+  const shopperExts = kept.filter((f) => EXT_TOML.test(f.rel) && SHOPPER_EXTENSION.test(f.text)).map((f) => f.rel);
+  const notEmbedded = (base) => {
+    const tomls = kept.filter((f) => APP_TOML.test(f.rel) && (path.posix.dirname(f.rel) === '.' ? '' : path.posix.dirname(f.rel)) === base);
+    return tomls.length > 0 && tomls.every((f) => /^[ \t]*embedded[ \t]*=[ \t]*false\b/m.test(f.text));
+  };
+  // `second`: an older @shopify/shopify-api next to a Shopify app library, or a devDependency: whether a request reaches it is code flow, so never HIGH
+  const addUnpatched = ({ rel, line, dir, name, shown, fix, below, fixText, second = false }) => {
+    // the app of a manifest in a sub-folder (web/package.json) is the folder above it that holds shopify.app.toml
+    const up = appDirOf(rel);
+    const base = tomlDirs.has(up) ? up : dir;
+    const ext = below ? shopperExts.find((e) => base === '' || e.startsWith(base + '/')) : undefined;
+    const standalone = !!ext && notEmbedded(base);
+    add({ id: ID.IDTOKEN_LIB_UNPATCHED, severity: !below ? 'info' : ext && !standalone && !second ? 'high' : 'medium', area: 'idtoken', file: rel, line,
+      message: below
+        ? `${name} ${shown} is below ${fix}, the first version with Shopify's ID token validation patch. ${IDTOKEN_WHY}. ${second ? 'MEDIUM: this is a copy next to the Shopify app library of this app, or a development dependency; it matters when your own code authenticates requests with it.' : standalone ? 'MEDIUM: shopify.app.toml says `embedded = false`, and Shopify describes the issue for embedded apps that authenticate with ID tokens.' : ext ? `This app has a checkout or customer account extension (${snip(ext, 120)}), one of the conditions Shopify names (the others: an embedded app that authenticates with ID tokens, and offline access tokens).` : 'MEDIUM: no checkout or customer account extension was found in this folder; Shopify recommends the upgrade to apps without one too.'}`
+        : `${name} ${shown} allows versions below ${fix}, the first version with Shopify's ID token validation patch, and no lockfile entry fixes the installed one. ${IDTOKEN_WHY}. Check the installed version.`,
+      fix: fixText });
+  };
+  const appLibDirs = kept.filter((f) => path.posix.basename(f.rel) === 'package.json' && /"@shopify\/shopify-app-(?:remix|react-router|express)"\s*:/.test(f.text)).map((f) => (path.posix.dirname(f.rel) === '.' ? '' : path.posix.dirname(f.rel)));
+  for (const pj of kept) {
+    if (path.posix.basename(pj.rel) !== 'package.json') continue;
+    const dir = path.posix.dirname(pj.rel) === '.' ? '' : path.posix.dirname(pj.rel);
+    let appLib = false;
+    let own = {};
+    try { own = JSON.parse(pj.text) ?? {}; } catch { continue; }
+    const up = appDirOf(pj.rel);
+    const appDir = tomlDirs.has(up) ? up : dir;
+    const devOnly = (name) => !own.dependencies?.[name];
+    const hasAppLib = appLibDirs.some((d) => d === dir || appDir === '' || d === appDir || d.startsWith(appDir + '/'));
+    for (const [name, fix] of IDTOKEN_NPM) {
+      if (appLib && name === '@shopify/shopify-api') continue; // the app library's upgrade brings the patched @shopify/shopify-api (its dependency is ^15.1.4)
+      const st = libState(dir, name, fix);
+      if (!st) continue;
+      if (!st.below) {
+        if (st.locked) continue;
+        let range = '';
+        try { const j = JSON.parse(pj.text); range = String({ ...j.dependencies, ...j.devDependencies }[name] ?? ''); } catch { continue; }
+        const lowest = range.length <= 200 && range.split('||').map((set) => /^\s*(?:[\^~]|>=?|=)?\s*v?(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(set)).filter(Boolean).map((m) => [m[1], m[2] ?? 0, m[3] ?? 0].map(Number));
+        if (!lowest || !lowest.some((v) => cmpVer(v, fix.split('.').map(Number)) < 0)) continue;
+      }
+      appLib = true;
+      addUnpatched({ rel: pj.rel, line: pj.lineOf(pj.text.indexOf(`"${name}"`)), dir, name, shown: st.shown, fix, below: st.below,
+        second: devOnly(name) || name === '@shopify/shopify-api' && hasAppLib,
+        fixText: `Upgrade ${name} to ${fix} or later, update the lockfile, check the installed version with \`npm ls ${name}\`, and redeploy. Older majors did not get the patch.` });
+    }
+  }
+  for (const f of kept) {
+    if (path.posix.basename(f.rel) !== 'Gemfile.lock') continue;
+    const m = /^    shopify_api \((\d+)\.(\d+)\.(\d+)/m.exec(f.raw);
+    if (!m || cmpVer(m.slice(1).map(Number), IDTOKEN_GEM.split('.').map(Number)) >= 0) continue;
+    const dir = path.posix.dirname(f.rel) === '.' ? '' : path.posix.dirname(f.rel);
+    addUnpatched({ rel: f.rel, line: f.lineOf(m.index), dir, name: 'shopify_api', shown: `(locked at ${m[1]}.${m[2]}.${m[3]})`, fix: IDTOKEN_GEM, below: true,
+      fixText: `Upgrade shopify_api to ${IDTOKEN_GEM} or later and redeploy. With shopify_app, move that gem to 23.0.4 or later too (\`bundle update shopify_app shopify_api\`): older versions do not allow shopify_api 16.4.1 or do not require it.` });
+  }
+  const pySeen = new Set();
+  for (const m of pyIdTokenManifests) {
+    if (pySeen.has(m.dir)) continue;
+    const locked = pythonLockedVersion(path.join(absRoot, m.dir), realRoot, 'shopifyapp', lockCtx);
+    const pin = /^(?:===?|~=)\s*(\d+)\.(\d+)(?:\.(\d+))?/.exec(m.spec);
+    // `~=1.1.0` can reach 1.1.1 and `~=1.1` can too: only an exact pin says which version is installed
+    const exact = locked ? locked.version : pin && m.spec.startsWith('==') ? `${pin[1]}.${pin[2]}.${pin[3] ?? 0}` : null;
+    if (!exact) continue;
+    pySeen.add(m.dir);
+    if (cmpVer(exact.split('.').map(Number), IDTOKEN_PY.split('.').map(Number)) >= 0) continue;
+    addUnpatched({ rel: m.rel, line: m.line, dir: m.dir, name: 'shopifyapp', shown: locked ? `(locked at ${exact} in ${locked.file})` : `(pinned to ${exact})`, fix: IDTOKEN_PY, below: true,
+      fixText: `Upgrade shopifyapp to ${IDTOKEN_PY} or later, update the lockfile and redeploy.` });
+  }
+  for (const dir of composerRoots) {
+    const v = /^v?(\d+)\.(\d+)\.(\d+)/.exec(composerLockedVersion(path.join(absRoot, dir), realRoot, 'shopify/shopify-app-php', lockCtx) ?? '');
+    if (!v || cmpVer(v.slice(1).map(Number), IDTOKEN_PHP.split('.').map(Number)) >= 0) continue;
+    addUnpatched({ rel: dir ? `${dir}/composer.json` : 'composer.json', line: 1, dir, name: 'shopify/shopify-app-php', shown: `(locked at ${v[1]}.${v[2]}.${v[3]} in composer.lock)`, fix: IDTOKEN_PHP, below: true,
+      fixText: `Upgrade shopify/shopify-app-php to ${IDTOKEN_PHP} or later (\`composer update shopify/shopify-app-php\`) and redeploy.` });
   }
 
   // ---------- Ruby apps: shops table & gem versions ----------
@@ -3969,6 +4115,7 @@ const CHECKED = [
   'shopify-api / shopify-app template calls, flags and library versions (package.json, lockfiles, composer.json, Gemfile.lock) against the dated facts in the README',
   'ScriptTag usage (REST write, GraphQL mutation, framework config) and script tag scopes',
   '[network_access] allowed_sources in shopify.app*.toml and shopify.extension.toml',
+  "Shopify's ID token validation patch: library versions (npm, Gemfile.lock, shopifyapp, shopify/shopify-app-php) and hand-written checks without the admin issuer in JS/TS, Ruby, Python and PHP",
 ];
 const NOT_CHECKED = [
   'tokens already stored in your database (the Dev Dashboard shows how many remain to migrate)',
@@ -4013,10 +4160,10 @@ export function formatText(r) {
   out.push(`kinetiq-cutover-scan ${p(r.version)} — ${r.filesScanned} files scanned in ${p(r.root)}`);
   out.push('');
   for (const w of r.warnings || []) { out.push(`WARNING: ${p(w)}`); out.push(''); }
-  for (const area of ['tokens', 'scripttags', 'network']) {
+  for (const area of ['tokens', 'idtoken', 'scripttags', 'network']) {
     const fs_ = r.findings.filter((f) => f.area === area);
     if (!fs_.length) continue;
-    out.push(area === 'tokens' ? '== Offline access tokens ==' : area === 'scripttags' ? '== ScriptTags ==' : '== Network access (allowed_sources) ==');
+    out.push(area === 'tokens' ? '== Offline access tokens ==' : area === 'idtoken' ? '== ID token validation (security patch) ==' : area === 'scripttags' ? '== ScriptTags ==' : '== Network access (allowed_sources) ==');
     for (const f of fs_) {
       out.push(`[${f.severity.toUpperCase()}] ${p(f.file)}:${f.line}  ${f.id}`);
       out.push(`    ${p(f.message)}`);

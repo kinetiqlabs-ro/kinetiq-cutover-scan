@@ -34,6 +34,8 @@ const PHRASE = {
   TOKEN_SESSION_NO_REFRESH_COLUMNS: 'Session model without refresh columns',
   SCRIPTTAG_ORDER_STATUS: 'order_status scope in a ScriptTag write',
   TOKEN_CLIENT_CREDENTIALS: 'app-only tokens',
+  IDTOKEN_LIB_UNPATCHED: 'library without the ID token validation patch',
+  IDTOKEN_ISSUER_UNCHECKED: 'ID token issuer not checked',
 };
 
 function verdict(exp) {

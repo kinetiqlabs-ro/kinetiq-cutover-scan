@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.12.0
+
+Adds Shopify's ID token validation patch (announced 2026-12-09, seven app libraries). Two finding ids are new (`IDTOKEN_LIB_UNPATCHED`, `IDTOKEN_ISSUER_UNCHECKED`), in a new area `idtoken` with its own section in the text output. All other ids are unchanged and no JSON key was removed.
+
+### What now exits 1 that did not in 0.11.0
+
+- HIGH `IDTOKEN_LIB_UNPATCHED`: a Shopify app library below the first patched version (`@shopify/shopify-app-remix` 6.0.8, `@shopify/shopify-app-react-router` 4.0.6, `@shopify/shopify-app-express` 8.0.8, `@shopify/shopify-api` 15.1.4, Ruby `shopify_api` 16.4.1, Python `shopifyapp` 1.1.1, PHP `shopify/shopify-app-php` 1.1.1) in an app that also has a checkout or customer account UI extension. Custom apps are not exempt. Migration: upgrade the library and redeploy.
+
+### New, exit code unchanged
+
+- MEDIUM `IDTOKEN_LIB_UNPATCHED` for the same libraries in an app without such an extension or with `embedded = false`, for a devDependency and for a second, older `@shopify/shopify-api` next to a Shopify app library; INFO when the declared range can install a patched version and there is no lockfile.
+- MEDIUM `IDTOKEN_ISSUER_UNCHECKED`: a hand-written ID token check in JavaScript / TypeScript, Ruby, Python or PHP without a comparison of `iss` with the shop's `/admin`, and a direct call of `decodeSessionToken()` of `@shopify/shopify-api` without one. That function does not check the issuer, also in the patched 15.1.4.
+
+### Other changes
+
+- The fixes of `TOKEN_REMIX_LIB_OLD`, `TOKEN_REACT_ROUTER_LIB_OLD` and `TOKEN_EXPRESS_LIB_OLD` recommend the patched versions (6.0.8, 4.0.6, 8.0.8). When these findings are reported has not changed.
+
 ## 0.11.0
 
 Behaviour changes first. Two finding ids are new (`TOKEN_PRISMA_STORAGE_OLD`, `TOKEN_SESSION_STORAGE_OLD`), all others are unchanged, and no JSON key was removed.

@@ -29,7 +29,8 @@ function repo(files) {
   }
   return dir;
 }
-const ids = (r) => r.findings.map((f) => f.id).sort();
+// the ID token rules (0.12, area `idtoken`) report on any old library version: they have their own tests in release-0.12.test.mjs
+const ids = (r) => r.findings.filter((f) => f.area !== 'idtoken').map((f) => f.id).sort();
 
 // ---- performance checks that do not depend on the speed of the machine
 // An absolute "under N ms" threshold fails on a busy runner (a parallel test run, antivirus on Windows) and says nothing about the algorithm.
@@ -966,7 +967,7 @@ test('finding codes are centralised constants and every emitted id is one of the
 test('CHANGELOG has a section for the current version', () => {
   const log = fs.readFileSync(path.join(SCANNER_DIR, 'CHANGELOG.md'), 'utf8');
   assert.ok(log.includes(`## ${VERSION}`));
-  assert.equal(VERSION, '0.11.0');
+  assert.equal(VERSION, '0.12.0');
 });
 
 // ------------------------------------------------------------ 0.4.0 regression-review fixes
@@ -1112,7 +1113,7 @@ test('0.5 #1 library tokenExchange for an offline token without expiring: true -
   assert.deepEqual(sev(bad, 'TOKEN_LIB_CALL'), ['medium']);
   const good = scan(repo({ 'package.json': PJ_API, 'lib/verify.ts': `await shopify.auth.tokenExchange({ shop, sessionToken, requestedTokenType: RequestedTokenType.OfflineAccessToken, expiring: true });\nawait shopify.auth.refreshToken({ shop, refreshToken });` }));
   assert.deepEqual(ids(good), ['TOKEN_EXPIRING_OK']);
-  assert.equal(good.counts.high + good.counts.medium, 0);
+  assert.equal(good.findings.filter((f) => f.area !== 'idtoken' && (f.severity === 'high' || f.severity === 'medium')).length, 0);
   const off = scan(repo({ 'lib/verify.ts': `await shopify.auth.tokenExchange({ shop, sessionToken, requestedTokenType: RequestedTokenType.OfflineAccessToken, expiring: false });` }));
   assert.deepEqual(ids(off), ['TOKEN_EXPIRING_ZERO']);
 });
@@ -1529,7 +1530,7 @@ test('0.6 #2b shopify-api 5/6 style (Shopify.Auth.beginAuth / validateAuthCallba
   const cb = 'import Shopify from "@shopify/shopify-api";\nexport default async function h(req, res) {\n  const session = await Shopify.Auth.validateAuthCallback(req, res, req.query);\n}\n';
   const r = scan(repo({ 'package.json': '{"dependencies":{"@shopify/shopify-api":"^5.1.0"}}', 'pages/api/callback.ts': cb }));
   assert.deepEqual(ids(r), ['TOKEN_API_LIB_OLD', 'TOKEN_LIB_CALL']);
-  assert.ok(r.findings.every((f) => f.severity === 'high'));
+  assert.ok(r.findings.every((f) => f.area === 'idtoken' || f.severity === 'high'));
   const b = scan(repo({ 'a.ts': 'const s = await Shopify.Auth.beginAuth(req, res, shop, "/cb", true);' }));
   assert.deepEqual(ids(b), ['TOKEN_LIB_CALL']);
   // 12.1.0 has no `expiring`; 12.2.0 is the first release that has it (shopify-app-js changelog)
@@ -2916,7 +2917,7 @@ test('0.9 JSON: no key removed (truncated and truncationWarnings are added); fin
   }
   for (const k of ['files', 'bytes']) assert.ok(k in r.skippedByLimit, k);
   for (const k of ['checked', 'notChecked', 'unresolvedTokenRequests', 'noHigh']) assert.ok(k in r.coverage, k);
-  assert.equal(r.version, '0.11.0');
+  assert.equal(r.version, '0.12.0');
   for (const k of ['manifests', 'code', 'data']) assert.ok(k in r.skippedByLimit, k); // added in 0.10
 });
 

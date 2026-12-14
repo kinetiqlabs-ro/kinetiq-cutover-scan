@@ -238,6 +238,11 @@
       "id": "TOKEN_EXPRESS_LIB_OLD",
       "severity": "high",
       "file": "web/package.json"
+     },
+     {
+      "id": "IDTOKEN_LIB_UNPATCHED",
+      "severity": "medium",
+      "file": "package.json"
      }
     ],
     "mustNotHave": []
@@ -323,6 +328,11 @@
      {
       "id": "TOKEN_FLAG_OK",
       "severity": "info"
+     },
+     {
+      "id": "IDTOKEN_LIB_UNPATCHED",
+      "severity": "medium",
+      "file": "package.json"
      }
     ],
     "mustNotHave": []
@@ -572,6 +582,11 @@
       "id": "NETWORK_ACCESS_MISSING",
       "severity": "high",
       "file": "shopify.app.pxhog.toml"
+     },
+     {
+      "id": "IDTOKEN_LIB_UNPATCHED",
+      "severity": "medium",
+      "file": "package.json"
      }
     ],
     "mustNotHave": []
@@ -1022,5 +1037,5 @@
    }
   }
  ],
- "personalAccountRepos": 59
+ "personalAccountRepos": 58
 }

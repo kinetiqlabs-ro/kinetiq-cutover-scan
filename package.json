@@ -1,6 +1,6 @@
 {
   "name": "kinetiq-cutover-scan",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Zero-dependency static scanner for Shopify app repos: non-expiring offline tokens, ScriptTags and network access declarations ahead of Shopify's 2026-2027 deadlines.",
   "type": "module",
   "bin": {
